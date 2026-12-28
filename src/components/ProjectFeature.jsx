@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { track } from "../utils/track";
 
 const textLink =
   "text-sm font-semibold text-gray-900 dark:text-white underline decoration-gray-400/60 underline-offset-4 hover:decoration-current transition-colors";
@@ -83,6 +84,25 @@ export default function ProjectFeature({ project }) {
               <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
             </svg>
           </button>
+        )}
+        {/* Siempre visible (no solo en hover) para que también funcione en pantallas táctiles */}
+        {project.playUrl && (
+          <a
+            href={project.playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("project_play", { project: project.alt })}
+            aria-label={t("projects.playGameLabel", { title: project.title })}
+            className="btn-primary absolute bottom-3 right-3 sm:bottom-4 sm:right-4 shadow-lg shadow-black/30"
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                d="M7 6h10a5 5 0 0 1 4.9 4l1 5.1a2.9 2.9 0 0 1-5 2.5L15.700 15H8.300l-2.200 2.600a2.900 2.900 0 0 1-5-2.500l1-5.100A5 5 0 0 1 7 6Zm0 2.500V10H5.500v1.500H7V13h1.500v-1.500H10V10H8.500V8.500H7Zm8.500 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm2-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+              />
+            </svg>
+            {t("projects.playGame")}
+          </a>
         )}
       </div>
 

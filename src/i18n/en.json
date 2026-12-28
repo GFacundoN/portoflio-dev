@@ -183,7 +183,9 @@
         "videoLabel": "Super Mario Java gameplay: start of level 1-1"
       }
     ],
-    "playVideo": "Play video"
+    "playVideo": "Play video",
+    "playGame": "Ready to play!",
+    "playGameLabel": "Ready to play! Open {{title}} in your browser (new tab)"
   },
   "education": {
     "description": "Where I studied and what I'm studying now.",

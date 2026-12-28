@@ -49,6 +49,7 @@ export const projectsData = [
       { name: "Collision Detection", icon:JavaIcon, color: "#143D56" },
     ],
     githubUrl: "https://github.com/GFacundoN/Super-Mario-Java",
+    playUrl: "https://gfacundon.github.io/Super-Mario-Java/",
     // Grabado del juego real (ver public/media)
     featured: true,
     video: {
